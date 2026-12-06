@@ -24,6 +24,16 @@
     gap: 12px;
   }
 
+  &__MessageForm {
+    display: grid;
+    gap: 12px;
+
+    textarea {
+      width: 100%;
+      resize: vertical;
+    }
+  }
+
   &__ActivityList {
     display: grid;
     gap: 12px;

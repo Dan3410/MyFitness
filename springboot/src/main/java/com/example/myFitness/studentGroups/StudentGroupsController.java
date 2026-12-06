@@ -60,6 +60,14 @@ public class StudentGroupsController {
     return studentGroupsService.getActivities(authService.requireUserId(authorization), groupId);
   }
 
+  @PostMapping("/{groupId}/messages")
+  public StudentGroupActivity postMessage(
+      @PathVariable String groupId,
+      @RequestBody StudentGroupMessageRequest request,
+      @RequestHeader(value = "Authorization", required = false) String authorization) {
+    return studentGroupsService.postMessage(authService.requireUserId(authorization), groupId, request.message());
+  }
+
   @PutMapping("/{groupId}")
   public StudentGroup updateGroup(
       @PathVariable String groupId,

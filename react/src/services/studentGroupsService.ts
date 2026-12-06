@@ -34,6 +34,16 @@ class StudentGroupsService {
     return response.json();
   }
 
+  async postMessage(groupId: string, message: string): Promise<StudentGroupActivity> {
+    const response = await fetch(`${API_URL}/${encodeURIComponent(groupId)}/messages`, {
+      method: 'POST',
+      headers: authHeaders(),
+      body: JSON.stringify({ message }),
+    });
+    if (!response.ok) throw new Error(await response.text() || 'No se pudo publicar el mensaje');
+    return response.json();
+  }
+
   async createGroup(name: string, memberIds: string[]): Promise<StudentGroup> {
     const response = await fetch(API_URL, {
       method: 'POST',

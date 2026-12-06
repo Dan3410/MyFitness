@@ -90,6 +90,23 @@ public class StudentGroupsService {
         .toList();
   }
 
+  public StudentGroupActivity postMessage(String trainerId, String groupId, String message) {
+    GroupState group = requireAdministrator(groupId, trainerId);
+    if (message == null || message.isBlank()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El mensaje no puede estar vacío");
+    }
+
+    String trainerName = profileService.getUserSearchResult(trainerId).name();
+    StudentGroupActivity activity = addActivity(
+        groupId, "ADMIN_MESSAGE", trainerName + ": " + message.trim());
+    List<String> recipientIds = new ArrayList<>();
+    recipientIds.add(trainerId);
+    recipientIds.addAll(group.memberIds);
+    notificationService.notifyGroupMessagePosted(
+        trainerId, trainerName, group.name, recipientIds);
+    return activity;
+  }
+
   public StudentGroup updateGroup(String trainerId, String groupId, String name, List<String> memberIds) {
     requireTrainer(trainerId);
     GroupState group = requireAdministrator(groupId, trainerId);
@@ -146,9 +163,11 @@ public class StudentGroupsService {
         });
   }
 
-  private void addActivity(String groupId, String type, String message) {
-    activitiesByGroup.computeIfAbsent(groupId, ignored -> new CopyOnWriteArrayList<>())
-        .add(new StudentGroupActivity(UUID.randomUUID().toString(), type, message, Instant.now()));
+  private StudentGroupActivity addActivity(String groupId, String type, String message) {
+    StudentGroupActivity activity = new StudentGroupActivity(
+        UUID.randomUUID().toString(), type, message, Instant.now());
+    activitiesByGroup.computeIfAbsent(groupId, ignored -> new CopyOnWriteArrayList<>()).add(activity);
+    return activity;
   }
 
   private StudentGroup toStudentGroup(GroupState group, String userId) {

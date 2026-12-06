@@ -123,6 +123,16 @@ public class NotificationService {
         trainerId, trainer.name(), recipientId, message, NotificationType.GROUP_WORKOUT_SHARED));
   }
 
+  public void notifyGroupMessagePosted(
+      String trainerId,
+      String trainerName,
+      String groupName,
+      List<String> recipientIds) {
+    String message = "El administrador " + trainerName + " publicó un mensaje en el grupo " + groupName + ".";
+    recipientIds.forEach(recipientId -> addEventNotification(
+        trainerId, trainerName, recipientId, message, NotificationType.GROUP_MESSAGE_POSTED));
+  }
+
   public void notifyEventCreated(CalendarEvent event) {
     addEventNotification(
         event.trainerId(), event.trainerName(), event.studentId(),

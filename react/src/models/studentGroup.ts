@@ -11,7 +11,7 @@ export interface StudentGroup {
 
 export interface StudentGroupActivity {
   id: string;
-  type: 'MEMBER_ADDED' | 'MEMBER_REMOVED' | 'WORKOUT_SHARED' | 'EVENT_CREATED';
+  type: 'MEMBER_ADDED' | 'MEMBER_REMOVED' | 'WORKOUT_SHARED' | 'EVENT_CREATED' | 'ADMIN_MESSAGE';
   message: string;
   createdAt: string;
 }

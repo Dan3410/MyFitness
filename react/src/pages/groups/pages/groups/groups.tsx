@@ -1,4 +1,4 @@
-import { useEffect, useState, type FC } from 'react';
+import { useEffect, useState, type FC, type FormEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import MFButton from '../../../../components/mf-button/mf-button';
 import MFBreadcrumb from '../../../../components/mf-breadcrumb/mf-breadcrumb';
@@ -15,6 +15,9 @@ const Groups: FC = () => {
   const [groups, setGroups] = useState<StudentGroup[]>([]);
   const [selectedGroupId, setSelectedGroupId] = useState(groupId ?? '');
   const [activities, setActivities] = useState<StudentGroupActivity[]>([]);
+  const [message, setMessage] = useState('');
+  const [messageError, setMessageError] = useState('');
+  const [postingMessage, setPostingMessage] = useState(false);
   const [isTrainer, setIsTrainer] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -62,6 +65,26 @@ const Groups: FC = () => {
   }, [selectedGroupId]);
 
   const selectedGroup = groups.find((group) => group.id === selectedGroupId);
+
+  const postMessage = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!selectedGroup || !message.trim()) {
+      setMessageError('Escribe un mensaje antes de publicarlo.');
+      return;
+    }
+
+    setPostingMessage(true);
+    setMessageError('');
+    try {
+      const activity = await studentGroupsService.postMessage(selectedGroup.id, message.trim());
+      setActivities((current) => [activity, ...current]);
+      setMessage('');
+    } catch {
+      setMessageError('No se pudo publicar el mensaje.');
+    } finally {
+      setPostingMessage(false);
+    }
+  };
 
   if (loading) return <MFSpinner theme="primary" />;
 
@@ -117,6 +140,24 @@ const Groups: FC = () => {
           </div>
           <section className={styles.GroupsPage__ActivitySection} aria-labelledby="group-activity-title">
             <h2 id="group-activity-title">Actividad del grupo</h2>
+            {selectedGroup.administrator && (
+              <form className={styles.GroupsPage__MessageForm} onSubmit={(event) => void postMessage(event)}>
+                <MFFormField theme="primary">
+                  <label htmlFor="group-message">Publicar mensaje</label>
+                  <textarea
+                    id="group-message"
+                    value={message}
+                    onChange={(event) => setMessage(event.target.value)}
+                    rows={3}
+                    required
+                  />
+                </MFFormField>
+                <MFButton theme="primary" type="submit" isDisabled={postingMessage}>
+                  {postingMessage ? 'Publicando...' : 'Publicar'}
+                </MFButton>
+                {messageError && <p role="alert">{messageError}</p>}
+              </form>
+            )}
             {activities.length === 0 ? <p>Aún no hay actividad en este grupo.</p> : (
               <ul className={styles.GroupsPage__ActivityList}>
                 {activities.map((activity) => (

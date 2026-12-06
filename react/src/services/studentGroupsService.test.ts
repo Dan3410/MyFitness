@@ -28,4 +28,16 @@ describe('StudentGroupsService', () => {
       }),
     );
   });
+
+  it('posts a message to the selected group', async () => {
+    await studentGroupsService.postMessage('group id', 'Mensaje del administrador');
+
+    expect(fetch).toHaveBeenCalledWith(
+      'http://localhost:3000/groups/group%20id/messages',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({ message: 'Mensaje del administrador' }),
+      }),
+    );
+  });
 });
