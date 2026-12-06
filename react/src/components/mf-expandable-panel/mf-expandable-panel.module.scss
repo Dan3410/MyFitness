@@ -10,19 +10,19 @@
     overflow: visible;
 
     &--Primary {
-        --panel-bg: var(--primary-color-light);
+        --panel-bg: var(--primary-color-dark);
         --panel-inner-bg: var(--primary-color-dark);
         --panel-border: var(--primary-color-light);
     }
 
     &--Secondary {
-        --panel-bg: var(--secondary-color-light);
+        --panel-bg: var(--secondary-color-dark);
         --panel-inner-bg: var(--primary-color-dark);
         --panel-border: var(--secondary-color-light);
     }
 
     &--Tertiary {
-        --panel-bg: var(--tertiary-color-light);
+        --panel-bg: var(--tertiary-color-dark);
         --panel-inner-bg: var(--primary-color-dark);
         --panel-border: var(--tertiary-color-light);
     }
@@ -77,6 +77,8 @@
         background: var(--panel-inner-bg);
         height: 0;
         overflow: hidden;
+        border-bottom-left-radius: var(--border-radius-small, 4px);
+        border-bottom-right-radius: var(--border-radius-small, 4px);
     }
 
     &__Inner {
@@ -85,7 +87,7 @@
         border-bottom-right-radius: var(--border-radius-small, 4px);
         border-style: solid;
         border-color: var(--panel-border);
-        border-width: 0 1px 1px 1px;
+        border-width: 0;
     }
 }
 

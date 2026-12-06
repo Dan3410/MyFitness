@@ -5,22 +5,22 @@
 
   --background-color: #000211;
   --background-color-foreground: #1f1f1f;
-  --background-color-header: #0049a6;
+  --background-color-header: var(--primary-color-dark);
 
-  --primary-color: #0036aa;
-  --primary-color-light: #197ecf;
-  --primary-color-dark: #000125;
-  --primary-color-clear: #cacbff;
+  --primary-color: #721817;
+  --primary-color-light: #ff0000;
+  --primary-color-dark: #400000;
+  --primary-color-clear: #ffafaf;
 
-  --secondary-color: #2ca401;
-  --secondary-color-light: #00c45b;
-  --secondary-color-dark: #003c26;
-  --secondary-color-clear: #b8ffe5;
+  --secondary-color: #084b83;
+  --secondary-color-light: #197ecf;
+  --secondary-color-dark: #000125;
+  --secondary-color-clear: #cacbff;
 
-  --tertiary-color: #d80000;
-  --tertiary-color-light: #ff0000;
-  --tertiary-color-dark: #660000;
-  --tertiary-color-clear: #ffafaf;
+  --tertiary-color: #2d6a4f;
+  --tertiary-color-light: #52b788;
+  --tertiary-color-dark: #1b4332;
+  --tertiary-color-clear: #d8f3dc;
 
   --error-color: #c62828;
   --warning-color: #ed9b16;
@@ -44,7 +44,7 @@
 }
 
 h1,
-h2, 
+h2,
 h3,
 h4,
 h5,
@@ -55,7 +55,7 @@ h6 {
 }
 
 h1 {
-font-size: 28px !important;
+  font-size: 28px !important;
   text-align: left;
 }
 
@@ -70,7 +70,7 @@ h3 {
 }
 
 h4 {
-  font-size: 22px !important  ;
+  font-size: 22px !important;
   text-align: left;
 }
 
@@ -145,8 +145,9 @@ a {
   font-weight: var(--font-weight-text);
   text-decoration: inherit;
 }
+
 a:hover {
-  color: var(--primary-color-light);
+  color: var(--secondary-color-light);
 }
 
 body {

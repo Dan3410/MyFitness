@@ -3,7 +3,7 @@
   height: auto;
   padding: 10px;
   border-radius: var(--border-radius-small);
-  border-width: 2px;
+  border-width: 1px;
   border-style: solid;
   border-color: var(--selector-border-color, var(--mf-selector-border-color));
   background-color: var(--selector-background-color, var(--mf-selector-background-color));
@@ -16,21 +16,21 @@
     --mf-selector-border-color: var(--primary-color-light);
     --mf-selector-background-color: var(--background-color);
     --mf-selector-text-color: #fafafa;
-    --mf-selector-selected-color: var(--primary-color-light);
+    --mf-selector-selected-color: var(--primary-color);
   }
 
   &--Secondary {
     --mf-selector-border-color: var(--secondary-color-light);
     --mf-selector-background-color: var(--background-color);
     --mf-selector-text-color: #fafafa;
-    --mf-selector-selected-color: var(--secondary-color-light);
+    --mf-selector-selected-color: var(--secondary-color);
   }
 
   &--Tertiary {
     --mf-selector-border-color: var(--tertiary-color-light);
     --mf-selector-background-color: var(--background-color);
     --mf-selector-text-color: #fafafa;
-    --mf-selector-selected-color: var(--tertiary-color-light);
+    --mf-selector-selected-color: var(--tertiary-color);
   }
 
   &--Disabled {

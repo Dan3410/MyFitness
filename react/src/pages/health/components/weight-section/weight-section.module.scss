@@ -72,15 +72,15 @@
 
     &__ChartLine {
         fill: none;
-        stroke: var(--primary-color-light);
+        stroke: var(--secondary-color-light);
         stroke-linecap: round;
         stroke-linejoin: round;
         stroke-width: 3;
     }
 
     &__ChartPoint {
-        fill: var(--primary-color-light);
-        stroke: var(--primary-color-light);
+        fill: var(--secondary-color-light);
+        stroke: var(--secondary-color-light);
         stroke-width: 2;
     }
 

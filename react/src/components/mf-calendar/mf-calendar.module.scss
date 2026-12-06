@@ -9,7 +9,7 @@
     margin-bottom: 18px;
 
     button {
-      background: var(--primary-color-light);
+      background: var(--secondary-color-light);
       border: 0;
       border-radius: 50%;
       color: #fff;
@@ -58,28 +58,28 @@
 
   &__Day {
     background: var(--background-color-foreground);
-    border: 1px solid var(--secondary-color-light);
+    border: 1px solid var(--primary-color-light);
     border-radius: var(--border-radius-small);
     font-weight: var(--font-weight-bold);
     cursor: pointer;
     overflow: hidden;
     padding: 8px;
     text-align: left;
-    transition: border-color 160ms ease, box-shadow 160ms ease;
+    transition: border-color 160ms ease, box-shadow 160ms ease, border-width 160ms ease;
 
     &:hover,
     &:focus-visible,
     &--Selected {
-      border-color: var(--primary-color-light);
+      border-color: var(--secondary-color-light);
       box-shadow: 0 0 0 2px rgb(23 105 170 / 15%);
       outline: none;
-      border-width: 3px;
+      border-width: 2px;
     }
   }
 
   &__Day--Today strong {
     align-items: center;
-    background: var(--primary-color--light);
+    background: var(--secondary-color--light);
     border-radius: 50%;
     color: #fff;
     display: flex;

@@ -9,19 +9,19 @@
     width: 1rem;
     height: 1rem;
     min-width: 1rem;
-    border: 2px solid var(--checkbox-border-color);
+    border: 1px solid var(--checkbox-border-color);
     border-radius: 0.2rem;
     background-color: var(--checkbox-background-color);
     display: grid;
     place-content: center;
     cursor: pointer;
     transform: scale(1.5);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
+    transition: background-color 0.2s ease, border-color 0.2s ease, border-width 0.2s ease;
 
     &:checked::before {
       content: "";
-      width: 0.4rem;
-      height: 0.75rem;
+      width: 0.15rem;
+      height: 0.50rem;
       border-right: 0.16rem solid var(--checkbox-fill-color);
       border-bottom: 0.16rem solid var(--checkbox-fill-color);
       transform: rotate(45deg) translate(-1px, -1px);

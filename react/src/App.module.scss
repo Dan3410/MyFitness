@@ -18,12 +18,12 @@
 }
 
 :global(::-webkit-scrollbar-track) {
-  background: var(--primary-color-dark);
+  background: var(--secondary-color-dark);
   border-radius: var(--border-radius-big);
 }
 
 :global(::-webkit-scrollbar-thumb) {
-  background-color: var(--primary-color-light);
+  background-color: var(--secondary-color-light);
   border-radius: var(--border-radius-big);
 }
 
