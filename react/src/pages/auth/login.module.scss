@@ -9,13 +9,13 @@
         row-gap: 16px;
         display: flex;
         flex-direction: column;
-        border: 1px solid #ded7cb;
-        box-shadow: 0 24px 60px rgba(54, 47, 38, .12);
+        border: 1px solid var(--tertiary-color-clear);
+        box-shadow: 0 24px 60px color-mix(in srgb, var(--background-color-foreground) 12%, transparent);
     }
 
     &__Eyebrow {
         margin: 0 0 32px;
-        color: #b45b35;
+        color: var(--primary-color);
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 2px;
@@ -44,7 +44,7 @@
 
     &__Error {
         margin: 0;
-        color: #a33d2b;
+        color: var(--error-color);
         font-size: 14px;
     }
 

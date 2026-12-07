@@ -1,13 +1,13 @@
 .MFModal {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.5);
+  background: color-mix(in srgb, var(--background-color) 50%, transparent);
   display: grid;
   place-items: center;
   z-index: 9999;
 
   &__Content {
-    background: rgb(83, 83, 83);
+    background: var(--background-color-foreground);
     padding: 1.25rem;
     border-radius: var(--border-radius-small);
     max-width: 90%;

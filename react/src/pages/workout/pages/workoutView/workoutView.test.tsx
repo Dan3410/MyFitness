@@ -24,3 +24,27 @@ it('loads and displays a workout and its steps', async () => {
   expect(await screen.findByRole('heading', { name: 'Morning workout' })).toBeTruthy()
   expect(screen.getByText('0:30')).toBeTruthy()
 })
+
+it('shows an informational notification for an assigned workout', async () => {
+  vi.spyOn(workoutService, 'getWorkoutSteps').mockResolvedValue({
+    id: 'workout-2',
+    name: 'Assigned workout',
+    category: WorkoutCategory.GYM,
+    sourceTrainerName: 'Alex',
+    steps: [],
+  })
+
+  render(
+    <MemoryRouter initialEntries={['/workout/view/workout-2']}>
+      <Routes>
+        <Route path="/workout/view/:id" element={<WorkoutView />} />
+      </Routes>
+    </MemoryRouter>,
+  )
+
+  await screen.findByRole('heading', { name: 'Assigned workout' })
+  expect(screen.getByRole('status').textContent).toContain(
+    'Rutina asignada por Alex. No puedes editarla.',
+  )
+  expect(screen.queryByRole('button', { name: 'Editar' })).toBeNull()
+})

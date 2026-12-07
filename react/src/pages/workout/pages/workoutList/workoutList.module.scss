@@ -1,5 +1,5 @@
 :root {
-    --border-color: rgb(55, 105, 255);
+    --border-color: var(--primary-color-dark);
     --steps-border-width: 2px;
     --table-border-width: 1px;
     height: 100%;
@@ -17,10 +17,9 @@
         overflow: hidden;
 
         th {
-            color: rgb(255, 255, 255);
             border-style: solid;
             border-width: var(--table-border-width);
-            background-color: rgb(0, 50, 143);
+            background-color: var(--primary-color);
             border-color: var(--border-color);
             font-weight: 600;
             padding: 10px;
@@ -45,7 +44,7 @@
         tbody {
             tr:nth-child(odd) {
                 td {
-                    background-color: rgb(21, 26, 34);
+                    background-color: var(--background-color-foreground);
                 }
             }
         }
@@ -64,7 +63,6 @@
 
     &__TrainerAttribution {
         display: block;
-        color: #8a9b91;
         font-size: 0.85rem;
     }
 

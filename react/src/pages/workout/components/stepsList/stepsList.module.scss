@@ -4,27 +4,27 @@
   gap: 12px;
 
   &--Gym {
-    --selected-step-color: #ff4949;
-    --selected-step-shadow: rgba(255, 73, 73, 0.15);
-    --hover-step-color: #c83b3b;
+    --selected-step-color: var(--primary-color-light);
+    --selected-step-shadow: color-mix(in srgb, var(--primary-color-light) 15%, transparent);
+    --hover-step-color: var(--error-color);
   }
 
   &--Swim {
-    --selected-step-color: #4992ff;
-    --selected-step-shadow: rgba(73, 146, 255, 0.15);
-    --hover-step-color: #3673cc;
+    --selected-step-color: var(--secondary-color-light);
+    --selected-step-shadow: color-mix(in srgb, var(--secondary-color-light) 15%, transparent);
+    --hover-step-color: var(--secondary-color-light);
   }
 
   &--Run {
-    --selected-step-color: #3ec400;
-    --selected-step-shadow: rgba(228, 255, 73, 0.15);
-    --hover-step-color: #357a20;
+    --selected-step-color: var(--tertiary-color-light);
+    --selected-step-shadow: color-mix(in srgb, var(--tertiary-color-light) 15%, transparent);
+    --hover-step-color: var(--tertiary-color);
   }
 
   &--Default {
-    --selected-step-color: #b3b3b3;
-    --selected-step-shadow: rgba(179, 179, 179, 0.15);
-    --hover-step-color: #8f8f8f;
+    --selected-step-color: var(--tertiary-color-clear);
+    --selected-step-shadow: color-mix(in srgb, var(--tertiary-color-clear) 15%, transparent);
+    --hover-step-color: var(--tertiary-color-light);
   }
 
   &__SectionTitle {
@@ -35,27 +35,26 @@
 
   &__StepItem {
     width: 100%;
-    border: var(--steps-border-width) solid #b4b4b4;
+    border: var(--steps-border-width) solid var(--tertiary-color-clear);
     border-radius: var(--border-radius-medium);
     padding: 10px;
-    background: #000;
+    background: var(--background-color);
     text-align: left;
     cursor: pointer;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-      border-color: var(--hover-step-color, #326ce7);
+      border-color: var(--hover-step-color, var(--secondary-color-light));
     }
 
     &--Selected {
-      border-color: var(--selected-step-color, #0051ff);
-      box-shadow: 0 0 0 4px var(--selected-step-shadow, rgba(37, 99, 235, 0.15));
+      border-color: var(--selected-step-color, var(--secondary-color-light));
+      box-shadow: 0 0 0 4px var(--selected-step-shadow, color-mix(in srgb, var(--secondary-color-light) 15%, transparent));
     }
   }
 
   &__EmptyState {
     margin: 0;
-    color: #64748b;
     font-size: 0.95rem;
   }
 }

@@ -5,7 +5,7 @@
 
   &__WorkoutHeader {
     margin: 28px 0 32px;
-    border-bottom: 1px solid #cbd5d1;
+    border-bottom: 1px solid var(--tertiary-color-clear);
     padding-bottom: 20px;
 
     p {
@@ -23,12 +23,6 @@
     justify-content: space-between;
   }
 
-  &__TrainerAttribution {
-    margin-top: 12px;
-    color: #68766f;
-    text-transform: none;
-  }
-
   &__Steps {
     display: grid;
     gap: 12px;
@@ -39,13 +33,12 @@
   }
 
   &__Step {
-    border: 1px solid #cbd5d1;
+    border: 1px solid var(--tertiary-color-clear);
     border-radius: var(--border-radius-small);
     padding: 14px;
   }
 
   &__EmptyState {
-    color: #68766f;
   }
 
   @media (max-width: 640px) {

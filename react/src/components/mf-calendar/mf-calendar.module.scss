@@ -12,7 +12,7 @@
       background: var(--secondary-color-light);
       border: 0;
       border-radius: 50%;
-      color: #fff;
+      color: var(--tertiary-color-clear);
       cursor: pointer;
       display: flex;
       font-size: 28px;
@@ -71,7 +71,7 @@
     &:focus-visible,
     &--Selected {
       border-color: var(--secondary-color-light);
-      box-shadow: 0 0 0 2px rgb(23 105 170 / 15%);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--notification-color) 15%, transparent);
       outline: none;
       border-width: 2px;
     }
@@ -79,9 +79,9 @@
 
   &__Day--Today strong {
     align-items: center;
-    background: var(--secondary-color--light);
+    background: var(--secondary-color-light);
     border-radius: 50%;
-    color: #fff;
+    color: var(--tertiary-color-clear);
     display: flex;
     height: 24px;
     justify-content: center;
@@ -138,7 +138,7 @@
 
   &__DayEvents small,
   &__DayWorkouts small {
-    color: #555;
+    color: var(--tertiary-color);
     font-size: 11px;
   }
 
@@ -150,8 +150,8 @@
   }
 
   &__DayWorkouts > .MFCalendar__DayWorkout {
-    background: #e5f2fb;
-    border-left: 3px solid #1769aa;
+    background: var(--tertiary-color-clear);
+    border-left: 3px solid var(--notification-color);
     font-size: 11px;
     padding: 3px 4px;
   }
@@ -172,10 +172,6 @@
   &__DayDetails {
 
 
-    p {
-      color: #666;
-    }
-
     ul {
       max-height: 135px;
       overflow-y: auto;
@@ -186,7 +182,7 @@
 
     li {
       align-items: center;
-      border-bottom: 1px solid #e1e5e8;
+      border-bottom: 1px solid var(--tertiary-color-clear);
       display: flex;
       justify-content: space-between;
       gap: 12px;

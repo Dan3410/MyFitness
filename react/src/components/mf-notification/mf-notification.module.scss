@@ -1,10 +1,9 @@
 .MFNotification {
     align-items: center;
     border: 1px solid var(--notification-color);
-    color: var(--notification-color);
     border-radius: var(--border-radius-small, 4px);
     display: flex;
-    background-color: #292929;
+    background-color: var(--background-color-foreground);
     gap: 8px;
     padding: 8px 12px;
 
@@ -13,7 +12,6 @@
         background-color: var(--notification-color);
         border: 1px solid var(--notification-color);
         border-radius: 50%;
-        color: #ffffff;
         display: inline-flex;
         flex: 0 0 24px;
         font-size: 18px;
@@ -27,22 +25,17 @@
     &__Message {
         font-size: 18px;
         line-height: 18px;
-        color: #ffffff
-    }
-
-    &--Inform {
-        --notification-color: #1769aa;
     }
 
     &--Warning {
-        --notification-color: #ed9b16;
+        --notification-color: var(--warning-color);
     }
 
     &--Failure {
-        --notification-color: #c62828;
+        --notification-color: var(--error-color);
     }
 
     &--Success {
-        --notification-color: #2e7d32;
+        --notification-color: var(--success-color);
     }
 }

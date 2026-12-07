@@ -46,7 +46,6 @@
 
         &:focus {
             outline: none;
-            box-shadow: 0 0 0 3px var(--focus-ring);
             border-radius: var(--border-radius-small);
         }
     }
@@ -62,7 +61,6 @@
         justify-content: center;
         transition: transform 200ms ease;
         transform: rotate(0deg);
-        color: #fcfbfb;
 
         &--Open {
             transform: rotate(180deg);

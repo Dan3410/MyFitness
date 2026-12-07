@@ -4,6 +4,7 @@ import { GET_DATA_ERROR_MESSAGE } from '../../../../const/errorMessages';
 import MFBreadcrumb from '../../../../components/mf-breadcrumb/mf-breadcrumb';
 import MFSpinner from '../../../../components/mf-spinner/mf-spinner';
 import MFButton from '../../../../components/mf-button/mf-button';
+import MFNotification from '../../../../components/mf-notification/mf-notification';
 import type { Workout } from '../../../../models/workout';
 import Step from '../../components/step/step';
 import { workoutService } from '../../../../services/workoutService';
@@ -59,7 +60,12 @@ const WorkoutView: FC = () => {
               </MFButton>
             )}
           </div>
-          {workout.sourceTrainerName && <p className={styles.WorkoutView__TrainerAttribution}>Rutina asignada por {workout.sourceTrainerName}. No puedes editarla.</p>}
+          {workout.sourceTrainerName && (
+            <MFNotification
+              type="inform"
+              message={`Rutina asignada por ${workout.sourceTrainerName}. No puedes editarla.`}
+            />
+          )}
         </header>
         <section className={styles.WorkoutView__Steps}>
           <h2>Pasos del entrenamiento</h2>

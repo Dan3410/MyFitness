@@ -28,8 +28,8 @@ const UserCard: FC<UserCardProps> = ({ user, searchName, isAdministrator = false
         <span className={styles.UserCard__Details}>
           <span className={styles.UserCard__Name}>{user.name}</span>
           {isAdministrator
-            ? <MFTag theme="secondary">Administrador</MFTag>
-            : user.isTrainer && <MFTag theme="secondary">Entrenador</MFTag>}
+            ? <MFTag theme="primary">Administrador</MFTag>
+            : user.isTrainer && <MFTag theme="primary">Entrenador</MFTag>}
         </span>
       </button>
     </article>

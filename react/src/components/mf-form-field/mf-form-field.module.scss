@@ -11,19 +11,19 @@
     &--Primary {
         --mf-form-field-border-color: var(--primary-color-light);
         --mf-form-field-background-color: var(--background-color);
-        --mf-form-field-text-color: #fafafa;
+        --mf-form-field-text-color: var(--tertiary-color-clear);
     }
 
     &--Secondary {
         --mf-form-field-border-color: var(--secondary-color-light);
         --mf-form-field-background-color: var(--background-color);
-        --mf-form-field-text-color: #fafafa;
+        --mf-form-field-text-color: var(--tertiary-color-clear);
     }
 
     &--Tertiary {
         --mf-form-field-border-color: var(--tertiary-color-light);
         --mf-form-field-background-color: var(--background-color);
-        --mf-form-field-text-color: #fafafa;
+        --mf-form-field-text-color: var(--tertiary-color-clear);
     }
 
     &--Disabled {
@@ -35,7 +35,6 @@
 
     border-color: var(--form-field-border-color, var(--mf-form-field-border-color));
     background-color: var(--form-field-background-color, var(--mf-form-field-background-color));
-    color: var(--form-field-text-color, var(--mf-form-field-text-color));
 
     label:first-child {
         position: absolute;

@@ -279,7 +279,7 @@ const Profile: FC<ProfileProps> = ({ readOnly = false }) => {
           <MFBreadcrumb items={breadcrumbItems} />
         </div>
         <div className={styles.Profile__PrivateProfile}>
-          {form.isTrainer && <MFTag theme="secondary">Entrenador</MFTag>}
+          {form.isTrainer && <MFTag theme="primary">Entrenador</MFTag>}
           <img className={styles.Profile__Image} src={form.profileImage || defaultProfileImage} alt="Perfil" />
           <p>Esta información es privada</p>
           {notification && <MFNotification type={notification.type} message={notification.message} />}
@@ -329,7 +329,7 @@ const Profile: FC<ProfileProps> = ({ readOnly = false }) => {
             <MFNotification type={notification.type} message={notification.message} />
           </div>
         )}
-        {form.isTrainer && <MFTag className={styles.Profile__TrainerTag} theme="secondary">Entrenador</MFTag>}
+        {form.isTrainer && <MFTag className={styles.Profile__TrainerTag} theme="primary">Entrenador</MFTag>}
         <div
           className={`${styles.Profile__ImageContainer} ${edit ? styles['Profile__ImageContainer--Editable'] : ''}`}
           onClick={() => edit && imageInputRef.current?.click()}

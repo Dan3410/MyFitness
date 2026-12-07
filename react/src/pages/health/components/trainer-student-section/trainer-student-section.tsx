@@ -42,7 +42,7 @@ const TrainerStudentSection: FC<TrainerStudentSectionProps> = ({
                   <img src={user.profileImage || defaultProfileImage} alt="" />
                   <span>{user.name}</span>
                 </div>
-                {user.isTrainer && <MFTag theme="secondary">Entrenador</MFTag>}
+                {user.isTrainer && <MFTag theme="primary">Entrenador</MFTag>}
               </div>
             </MFCheckbox>
           ) : (

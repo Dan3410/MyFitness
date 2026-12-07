@@ -1,14 +1,14 @@
 .EditorPage {
-  --editor-accent-color: #326ce7;
-  --steps-column-background-color: #00031e;
-  --nested-step-background-color: #00031e;
-  --selector-border-color: rgb(0, 80, 167);
-  --selector-background-color: rgb(30, 35, 82);
-  --selector-selected-color: rgb(0, 80, 167);
-  --form-field-border-color: rgb(0, 80, 167);
-  --form-field-background-color: rgb(30, 35, 82);
-  --form-field-text-color: #fafafaff;
-  background-color: var(--editor-background-color);
+  --editor-accent-color: var(--secondary-color-light);
+  --steps-column-background-color: var(--secondary-color-dark);
+  --nested-step-background-color: var(--secondary-color-dark);
+  --selector-border-color: var(--secondary-color);
+  --selector-background-color: var(--secondary-color-dark);
+  --selector-selected-color: var(--secondary-color);
+  --form-field-border-color: var(--secondary-color);
+  --form-field-background-color: var(--secondary-color-dark);
+  --form-field-text-color: var(--tertiary-color-clear);
+  background-color: var(--background-color);
   display: flex;
   flex-direction: column;
   height: calc(100vh - 40px);
@@ -16,36 +16,36 @@
   overflow: hidden;
 
   &--Gym {
-    --editor-accent-color: #ff4949;
-    --steps-column-background-color: #140909;
-    --nested-step-background-color: #2c1313;
-    --selector-border-color: #ff4949;
-    --selector-background-color: #2c1313;
-    --selector-selected-color: #c83b3b;
-    --form-field-border-color: #ff4949;
-    --form-field-background-color: #2c1313;
+    --editor-accent-color: var(--primary-color-light);
+    --steps-column-background-color: var(--primary-color-dark);
+    --nested-step-background-color: var(--primary-color-dark);
+    --selector-border-color: var(--primary-color-light);
+    --selector-background-color: var(--primary-color-dark);
+    --selector-selected-color: var(--primary-color);
+    --form-field-border-color: var(--primary-color-light);
+    --form-field-background-color: var(--primary-color-dark);
   }
 
   &--Swim {
-    --editor-accent-color: #4992ff;
-    --steps-column-background-color: #070911;
-    --nested-step-background-color: #13182c;
-    --selector-border-color: #4992ff;
-    --selector-background-color: #13182c;
-    --selector-selected-color: #3673cc;
-    --form-field-border-color: #4992ff;
-    --form-field-background-color: #13182c;
+    --editor-accent-color: var(--secondary-color-light);
+    --steps-column-background-color: var(--secondary-color-dark);
+    --nested-step-background-color: var(--secondary-color-dark);
+    --selector-border-color: var(--secondary-color-light);
+    --selector-background-color: var(--secondary-color-dark);
+    --selector-selected-color: var(--secondary-color);
+    --form-field-border-color: var(--secondary-color-light);
+    --form-field-background-color: var(--secondary-color-dark);
   }
 
   &--Run {
-    --editor-accent-color: #3ec400;
-    --steps-column-background-color: #0a1106;
-    --nested-step-background-color: #252a0f;
-    --selector-border-color: #3ec400;
-    --selector-background-color: #152a0f;
-    --selector-selected-color: #3b9420;
-    --form-field-border-color: #3b9420;
-    --form-field-background-color: #172a0f;
+    --editor-accent-color: var(--tertiary-color-light);
+    --steps-column-background-color: var(--tertiary-color-dark);
+    --nested-step-background-color: var(--tertiary-color-dark);
+    --selector-border-color: var(--tertiary-color-light);
+    --selector-background-color: var(--tertiary-color-dark);
+    --selector-selected-color: var(--tertiary-color);
+    --form-field-border-color: var(--tertiary-color);
+    --form-field-background-color: var(--tertiary-color-dark);
   }
 
   &__Title {
@@ -97,7 +97,7 @@
   &__EditorColumn {
     background: var(--steps-column-background-color);
     border: 2px solid var(--editor-accent-color);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--background-color) 4%, transparent);
     overflow: auto;
     min-height: 0;
   }

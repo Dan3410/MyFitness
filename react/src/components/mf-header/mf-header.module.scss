@@ -11,7 +11,6 @@
     justify-content: flex-end;
     padding: 0 24px;
     box-sizing: border-box;
-    color: #ffffff;
     position: fixed;
     top: 0px;
     z-index: 10;
@@ -68,7 +67,6 @@
             text-align: left;
             display: block;
             border: 0;
-            color: #ffffff;
             cursor: pointer;
             padding: 9px 10px;
             text-align: left;
@@ -85,7 +83,7 @@
     &__HamburgerPanelButton:focus-visible,
     &__DropdownButton:hover,
     &__DropdownButton:focus-visible {
-        background: #707070;
+        background: var(--tertiary-color);
         filter: unset;
     }
 
@@ -97,7 +95,7 @@
         left: 0;
         z-index: 20;
         border: 0;
-        background-color: rgba(0, 0, 0, 0.5);
+        background-color: color-mix(in srgb, var(--background-color) 50%, transparent);
         cursor: default;
     }
 
@@ -121,8 +119,8 @@
         z-index: 1;
         min-width: 150px;
         padding: 6px;
-        background-color: #333333;
-        border: 1px solid #9c9c9c;
+        background-color: var(--background-color-foreground);
+        border: 1px solid var(--tertiary-color-light);
     }
 
     &__DropdownButton {
@@ -146,7 +144,7 @@
             min-height: 0;
             height: 34px;
             padding: 0 8px;
-            border: 1px solid #9c9c9c;
+            border: 1px solid var(--tertiary-color-light);
         }
 
         input {
@@ -190,8 +188,8 @@
         place-items: center;
         border-radius: var(--border-radius-small);
         padding: 0 4px;
-        background: #c33b32;
-        color: #fff;
+        background: var(--error-color);
+        color: var(--tertiary-color-clear);
         font-size: 0.7rem;
         font-weight: 700;
     }
@@ -204,12 +202,11 @@
         width: min(360px, calc(100vw - 24px));
         max-height: min(70vh, 520px);
         overflow-y: auto;
-        border: 1px solid #777;
+        border: 1px solid var(--tertiary-color-light);
         border-radius: var(--border-radius-small);
         padding: 16px;
-        background: #292929;
-        color: #fff;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        background: var(--background-color-foreground);
+        box-shadow: 0 8px 24px color-mix(in srgb, var(--background-color) 35%, transparent);
 
 
         ul {
@@ -226,11 +223,11 @@
     }
 
     &__NotificationItem {
-        border-top: 1px solid #555;
+        border-top: 1px solid var(--tertiary-color);
         padding-top: 10px;
 
         &--Unseen {
-            border-left: 3px solid #5eb886;
+            border-left: 3px solid var(--tertiary-color-light);
             padding-left: 10px;
         }
     }
@@ -239,7 +236,7 @@
         border: 0;
         padding: 0;
         background: transparent;
-        color: #8ec9ff;
+        color: var(--secondary-color-clear);
         cursor: pointer;
         font: inherit;
         text-decoration: underline;
@@ -253,16 +250,15 @@
     }
 
     .MFHeader__NotificationActions .MFHeader__NotificationActionButton {
-        border: 1px solid #999;
+        border: 1px solid var(--tertiary-color-light);
         border-radius: var(--border-radius-small);
         padding: 6px 10px;
-        background: #414141;
-        color: #fff;
+        background: var(--background-color-foreground);
         cursor: pointer;
     }
 
     &__NotificationStatus {
-        color: #b7c8bd;
+        color: var(--tertiary-color-clear);
         font-size: 0.85rem;
     }
 

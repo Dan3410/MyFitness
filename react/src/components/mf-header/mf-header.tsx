@@ -109,7 +109,7 @@ const MFHeader: FC = () => {
         <div className={styles.MFHeader__HamburgerMenu}>
           <MFButton
             type="button"
-            theme="tertiary"
+            theme="secondary"
             className={styles.MFHeader__HamburgerTrigger}
             width="40px"
             height="40px"
@@ -146,7 +146,7 @@ const MFHeader: FC = () => {
               aria-label="Buscar usuario por nombre"
             />
           </MFFormField>
-          <MFButton type="submit" theme="secondary" className={styles.MFHeader__SearchButton}>Buscar</MFButton>
+          <MFButton type="submit" theme="primary" className={styles.MFHeader__SearchButton}>Buscar</MFButton>
         </form>
         <div className={styles.MFHeader__Notifications} ref={notificationRef}>
           <button

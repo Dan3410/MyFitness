@@ -1,5 +1,5 @@
 .MFError {
-    color: rgb(255, 100, 100);
+    color: var(--error-color);
 
     &__Icon {
         border-radius: 100%;

@@ -6,7 +6,6 @@
     font-weight: 600;
     text-align: center;
     background-color: var(--mf-button-background-color);
-    color: var(--mf-button-text-color);
     border: 1px solid transparent;
     font-size: 1em;
     font-weight: 500;
@@ -22,28 +21,24 @@
 
     &:focus,
     &:focus-visible {
-        outline: 4px auto -webkit-focus-ring-color;
+        outline: 4px solid var(--secondary-color-light);
     }
 
     &--Primary {
         --mf-button-background-color: var(--primary-color);
-        --mf-button-text-color: #fff;
     }
 
     &--Secondary {
         --mf-button-background-color: var(--secondary-color);
-        --mf-button-text-color: #fff;
     }
 
     &--Tertiary {
         --mf-button-background-color: var(--tertiary-color);
-        --mf-button-text-color: #fff;
     }
 
     &--Primary,
     &--Secondary,
     &--Tertiary {
         background-color: var(--mf-button-background-color);
-        color: var(--mf-button-text-color);
     }
 }

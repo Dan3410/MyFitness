@@ -1,11 +1,10 @@
 .MFTooltip {
-  background: rgba(33, 33, 33, 0.95);
-  color: #fff;
+  background: color-mix(in srgb, var(--background-color-foreground) 95%, transparent);
   padding: 6px 10px;
   border-radius: var(--border-radius-small);
   font-size: 13px;
   max-width: 260px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--background-color) 25%, transparent);
   line-height: 1.2;
   position: fixed;
   z-index: 9999;
@@ -21,7 +20,6 @@
     margin: 0px 5px;
     border: 1px solid;
     border-radius: 100%;
-    color: lime;
     display: inline-block;
     font-weight: 600;
     height: 16px;
